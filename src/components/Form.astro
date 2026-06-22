@@ -1,0 +1,118 @@
+---
+import type { FormType } from '../types'
+import prepareForm from '../core/prepareForm'
+import Input from './inputs/Input.astro'
+import Field from './Field.astro'
+import Captcha from './Captcha.astro'
+
+type Props = {
+  form?: FormType;
+  classes?: string;
+}
+
+const { form, classes = "", ...rest } = Astro.props
+
+const {
+  action,
+  name,
+  method,
+  fields,
+  hiddenFields,
+  enctype,
+  charset,
+  captcha,
+  service,
+  submitCopy,
+  components,
+  attributes = {}
+} = prepareForm(form)
+
+const Submit = components.submit
+
+const netlify = service == 'netlify'
+---
+<style is:global>
+  @layer tnd-forms {
+    :root {
+      --tnd-forms-rounded: 3px;
+      --tnd-forms-input-bg: white;
+      --tnd-forms-input-border: 1px solid currentColor;
+      --tnd-forms-input-padding: .5rem;
+      --tnd-forms-field-gap: 1rem;
+    }
+  }
+</style>
+<style>
+  form{
+    width: 100%;
+  }
+  form * {
+    box-sizing: border-box;
+  }
+  .wrapper{
+    margin-bottom: var(--tnd-forms-field-gap);
+  }
+  .wrapper .wrapper{
+    margin-bottom: 0;
+  }
+  input:not([type=checkbox]):not([type=radio]), select, textarea{
+    display:block;
+    width: 100%;
+    background-color: var(--tnd-forms-input-bg);
+    border: var(--tnd-forms-input-border);
+    padding: var(--tnd-forms-input-padding);
+    border-radius: var(--tnd-forms-rounded);
+  }
+
+  input[type=submit]{
+    max-width: 50%;
+    margin: 0 auto;
+    cursor: pointer;
+    transition: all 300ms;
+    border-radius: var(--tnd-forms-rounded);
+  }
+  input[type=submit]:hover{
+    background-color: #f5faf6;
+  }
+  label, .label{
+    display: block;
+    margin-bottom: .25rem;
+    font-size: 1.1em;
+  }
+  .required:after{
+    display: inline-block;
+    content:"*";
+    margin-left: .2rem;
+  }
+  [data-labelhack]{
+    display: none;
+  }
+</style>
+<form
+  class:list={[
+    "astro-tnd-forms",
+    classes
+  ]}
+  {action}
+  {name}
+  {enctype}
+  {method}
+  {netlify}
+  netlify-honeypot={netlify && !captcha && 'desired_choice_for_now' }
+  accept-charset={charset}
+  {...attributes}
+  {...rest}
+>
+  {fields && fields.map(field => (
+    <Field {field} {...rest} />
+  ))}
+  {hiddenFields && hiddenFields.map(({name, value})=>
+    <Input field={{
+      name,
+      value,
+      type: "hidden",
+    }} />
+  )}
+  <Captcha {service} {captcha} />
+  <Submit copy={submitCopy} {...rest} />
+</form>

@@ -1,0 +1,16 @@
+node_modules/
+.npm
+*.tsbuildinfo
+
+dist/
+build/
+
+.astro/
+.cache/
+.output/
+
+.env
+.env.local
+.env.*.local
+
+.DS_Store

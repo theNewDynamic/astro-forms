@@ -1,0 +1,17 @@
+---
+import type { Code } from 'astro:components'
+import Input from './inputs/Input.astro'
+const { copy, ...rest } = Astro.props
+
+---
+<style>
+  .submit{
+    margin-top: var(--spacing-12)
+  }
+</style>
+<div class="submit">
+  <Input field={{
+    type:"submit",
+    value:copy
+  }} {...rest} />
+</div>

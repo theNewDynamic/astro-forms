@@ -1,0 +1,4 @@
+---
+const { field, classes = [], field: { name, id, cols, rows, value }, ...rest } = Astro.props
+---
+<textarea class:list={classes} {name} {id} {cols} {rows} {...rest}>{value && value}</textarea>
